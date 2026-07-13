@@ -1,0 +1,616 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 255 255 255;
+  --foreground: 30 41 59;
+
+  --card: 255 255 255;
+  --card-foreground: 30 41 59;
+
+  --primary: 10 31 68;
+  --primary-foreground: 255 255 255;
+
+  --secondary: 232 240 254;
+  --secondary-foreground: 26 86 219;
+
+  --accent: 240 165 0;
+  --accent-foreground: 10 31 68;
+
+  --muted: 248 250 252;
+  --muted-foreground: 100 116 139;
+
+  --border: 226 232 240;
+  --input: 226 232 240;
+  --ring: 26 86 219;
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@keyframes newsScroll {
+  0% {
+    transform: translateY(0%);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-news-scroll {
+  display: flex;
+  flex-direction: column;
+  animation: newsScroll 35s linear infinite;
+  will-change: transform;
+}
+
+.animate-news-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 35s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, rgb(213 213 213 / 50%) 0%, #e2e8f0bd 100%);
+  /* background: linear-gradient(135deg, rgba(10, 25, 60, 0.72) 0%, #e2e8f0bd 100%); */
+}
+
+/* =========================
+   GLOBAL VARIABLES
+========================= */
+:root {
+  --primary: #0b1f3a;
+  --primary-light: #12365f;
+  --accent: #ffb400;
+  --text-light: #ffffff;
+  --text-dark: #222;
+  --muted: #777;
+  --border: #e5e5e5;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --transition: all 0.25s ease;
+}
+
+/* =========================
+   RESET
+========================= */
+.header {
+  position: relative;
+  width: 100%;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+  width: 100%;
+  margin: auto;
+  padding: 0 16px;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.header-top {
+  background: #0a1a2f;
+  color: var(--text-light);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.header-top-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-contact {
+  display: flex;
+  gap: 15px;
+}
+
+/* =========================
+   HEADER MAIN
+========================= */
+.header-main {
+  background: white;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-text h1 {
+  font-size: 24px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.logo-text p {
+  font-size: 15px;
+  color: var(--primary);
+}
+
+/* =========================
+   BUTTON
+========================= */
+.brochure-btn {
+  background: var(--accent);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  width: 100%;
+  background: var(--navy);
+  transition: all .3s ease;
+  z-index: 999;
+}
+
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  animation: slideDown .3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.navbar {
+  background: var(--primary);
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   DROPDOWN BASE
+========================= */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 300px;
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: var(--transition);
+  z-index: 999;
+}
+
+.nav-item.open .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* =========================
+   DROPDOWN ITEM
+========================= */
+.dd-item {
+  width: 100%;
+  display: flex;
+  padding: 10px 14px;
+  color: var(--text-dark);
+  text-decoration: none;
+  border-bottom: 1px solid #f1f1f1;
+  transition: var(--transition);
+  gap: 1rem;
+  align-items: center;
+  font-size: 15px;
+}
+
+button.dd-item.sub-toggle {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dd-item:hover {
+  background: #f3f4f6;
+  color: #2563eb;
+  padding-left: 18px;
+}
+
+/* =========================
+   SUB MENU (DESKTOP BASE)
+========================= */
+.sub-dropdown {
+  position: relative;
+}
+
+.sub-menu {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  min-width: 240px;
+  background: white;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(10px);
+  transition: var(--transition);
+}
+
+.sub-menu.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* =========================
+   BACKDROP
+========================= */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: -1;
+}
+
+/* =========================
+   HAMBURGER (HIDDEN DESKTOP)
+========================= */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+}
+
+/* =========================
+   MOBILE NAVBAR
+========================= */
+@media (max-width: 768px) {
+  .logo-text {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+    color: var(--primary);
+  }
+
+  .navbar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--primary);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .navbar.mobile-open {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+
+  .nav-link {
+    justify-content: space-between;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* =========================
+     DROPDOWN MOBILE
+  ========================= */
+  .dropdown {
+    position: static;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.05);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-item.open .dropdown {
+    max-height: 500px;
+  }
+
+  .dd-item {
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dd-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  /* =========================
+     SUBMENU MOBILE
+  ========================= */
+  .sub-menu {
+    position: static;
+    max-height: 0;
+    overflow: hidden;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.03);
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .sub-menu.active {
+    max-height: 400px;
+  }
+
+  .sub-menu .dd-item {
+    padding-left: 30px;
+  }
+
+  /* =========================
+     LOGO SMALL SCREEN
+  ========================= */
+  .logo-text p {
+    display: none;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+@media (max-width: 420px) {
+  .nav-link {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .logo-text h1 {
+    font-size: 16px;
+  }
+}
+
+/* =========================
+   HOVER FIX (DESKTOP ONLY)
+========================= */
+@media (min-width: 769px) {
+
+  .nav-item:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .sub-dropdown:hover .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+}
+
+/*--===== About US CSS ======----*/
+.container-aboutus {
+  background: #f8f9fa;
+  padding: 30px 30px;
+  border-radius: 10px;
+  margin: 10px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.container-aboutus h2 {
+  color: #1c398e;
+  font-size: 2em;
+  margin-bottom: 25px;
+  border-bottom: 3px solid #1c398e;
+  padding-bottom: 15px;
+}
+.container-quality h2 {
+  color: #1c398e;
+  font-size: 2em;
+  margin-bottom: 25px;
+  border-bottom: 3px solid #1c398e;
+  padding-bottom: 15px;
+}
+.hhi-section {
+    background: linear-gradient(135deg, rgba(26, 84, 144, 0.05) 0%, rgba(42, 124, 184, 0.05) 100%);
+    padding: 30px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border-left: 4px solid #2a7cb8;
+}
+
+/*-----NCVET -----*/
+
+.highlight {
+    background-color: #fff3cd;
+    padding: 20px;
+    border-left: 4px solid #ffc107;
+    margin: 20px 0;
+    border-radius: 4px;
+}
